@@ -32,7 +32,7 @@ int main(void)
 
     reverse_binary(&input_number, &output_number);
 
-    printf("%d", output_number);
+    printf("%d,%d", input_number, output_number);
 
     return 0;
 }
