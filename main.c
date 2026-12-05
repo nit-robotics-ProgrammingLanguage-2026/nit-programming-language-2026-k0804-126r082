@@ -1,3 +1,13 @@
-#include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+gcc -Wall -Wextra main.c -o main
+
+for value in 0 1 2 3 4 5 6 7 8; do
+    expected=$(printf "%s\n" "$value" | ./original)
+    actual=$(printf "%s\n" "$value" | ./main)
+
+    if [ "$expected" = "$actual" ]; then
+        echo "$value PASS"
+    else
+        echo "$value FAIL: original=$expected main=$actual"
+    fi
+done
